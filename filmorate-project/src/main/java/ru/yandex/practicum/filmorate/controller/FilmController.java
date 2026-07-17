@@ -1,6 +1,8 @@
 package ru.yandex.practicum.filmorate.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.filmorate.model.Film;
 import ru.yandex.practicum.filmorate.service.FilmService;
@@ -18,38 +20,40 @@ public class FilmController {
     }
 
     @PostMapping
-    public Film create(@RequestBody Film film) {
-        return filmService.add(film);
+    public ResponseEntity<Film> create(@RequestBody Film film) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(filmService.add(film));
     }
 
     @PutMapping
-    public Film update(@RequestBody Film film) {
-        return filmService.update(film);
+    public ResponseEntity<Film> update(@RequestBody Film film) {
+        return ResponseEntity.ok(filmService.update(film));
     }
 
     @GetMapping
-    public Collection<Film> findAll() {
-        return filmService.getAll();
+    public ResponseEntity<Collection<Film>> findAll() {
+        return ResponseEntity.ok(filmService.getAll());
     }
 
     @GetMapping("/{id}")
-    public Film findById(@PathVariable long id) {
-        return filmService.getById(id);
+    public ResponseEntity<Film> findById(@PathVariable long id) {
+        return ResponseEntity.ok(filmService.getById(id));
     }
 
     @PutMapping("/{id}/like/{userId}")
-    public void addLike(@PathVariable long id, @PathVariable long userId) {
+    public ResponseEntity<Void> addLike(@PathVariable long id, @PathVariable long userId) {
         filmService.addLike(id, userId);
+        return ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/{id}/like/{userId}")
-    public void removeLike(@PathVariable long id, @PathVariable long userId) {
+    public ResponseEntity<Void> removeLike(@PathVariable long id, @PathVariable long userId) {
         filmService.removeLike(id, userId);
+        return ResponseEntity.ok().build();
     }
 
     @GetMapping("/popular")
-    public Collection<Film> getPopular(@RequestParam(defaultValue = "10") int count) {
-        return filmService.getPopularFilms(count);
+    public ResponseEntity<Collection<Film>> getPopular(@RequestParam(defaultValue = "10") int count) {
+        return ResponseEntity.ok(filmService.getPopularFilms(count));
     }
 }
 
