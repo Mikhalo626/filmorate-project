@@ -4,42 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2cb2271-ec8c-4b91-a1ac-09cebf0d5a64" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/controller/GenreController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/controller/MpaController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/model/Genre.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/model/GenreType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/model/Mpa.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/model/MpaType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/storage/film/FilmDbStorage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/storage/user/UserDbStorage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/resources/data.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/resources/schema.sql" afterDir="false" />
+    <list default="true" id="a2cb2271-ec8c-4b91-a1ac-09cebf0d5a64" name="Changes" comment="feat: добавить базу данных H2, слои DAO и эндпоинты жанров/mpa">
+      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/dto/FilmDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/dto/UserDto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/filmorate-project/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/model/Film.java" beforeDir="false" afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/model/Film.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/controller/FilmController.java" beforeDir="false" afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/controller/FilmController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/controller/UserController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/service/FilmService.java" beforeDir="false" afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/service/FilmService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/storage/film/InMemoryFilmStorage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/src/main/java/ru/yandex/practicum/filmorate/storage/user/InMemoryUserStorage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/FilmorateApplication.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/controller/ErrorHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/controller/FilmController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/controller/UserController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/exception/NotFoundException.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/exception/ValidationException.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/model/Film.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/model/User.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/service/FilmService.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/service/UserService.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/storage/film/FilmStorage.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/storage/film/InMemoryFilmStorage.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/storage/user/InMemoryUserStorage.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/classes/ru/yandex/practicum/filmorate/storage/user/UserStorage.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/filmorate-project/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,27 +58,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Maven.filmorate [clean].executor": "Run",
-    "Maven.filmorate [org.springframework.boot:spring-boot-maven-plugin:3.3.1:run].executor": "Run",
-    "Maven.filmorate [org.springframework.boot:spring-boot-maven-plugin:3.3.1:start].executor": "Run",
-    "Maven.filmorate [org.springframework.boot:spring-boot-maven-plugin:3.3.1:stop].executor": "Run",
-    "Maven.filmorate [test].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "Spring Boot.FilmorateApplication.executor": "Run",
-    "git-widget-placeholder": "#1 on dev",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/mihab/OneDrive/Desktop/Filmorate",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "reference.settings.project.maven.runner"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.filmorate [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.filmorate [org.springframework.boot:spring-boot-maven-plugin:3.3.1:run].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.filmorate [org.springframework.boot:spring-boot-maven-plugin:3.3.1:start].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.filmorate [org.springframework.boot:spring-boot-maven-plugin:3.3.1:stop].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.filmorate [test].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Spring Boot.FilmorateApplication.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;#1 on dev&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/mihab/OneDrive/Desktop/Filmorate&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.runner&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Filmorate" />
@@ -154,6 +126,19 @@
       <option name="presentableId" value="Default" />
       <updated>1783031819763</updated>
     </task>
+    <task id="LOCAL-00001" summary="feat: добавить базу данных H2, слои DAO и эндпоинты жанров/mpa">
+      <option name="closed" value="true" />
+      <created>1785715762911</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1785715762911</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat: добавить базу данных H2, слои DAO и эндпоинты жанров/mpa" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: добавить базу данных H2, слои DAO и эндпоинты жанров/mpa" />
   </component>
 </project>
