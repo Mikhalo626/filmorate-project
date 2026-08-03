@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import ru.yandex.practicum.filmorate.dto.FilmDto;
 import ru.yandex.practicum.filmorate.exception.NotFoundException;
+import ru.yandex.practicum.filmorate.mapper.FilmMapper;
 import ru.yandex.practicum.filmorate.model.Film;
 import ru.yandex.practicum.filmorate.model.Genre;
 import ru.yandex.practicum.filmorate.model.Mpa;
@@ -22,36 +23,38 @@ public class FilmService {
     private final FilmStorage filmStorage;
     private final UserStorage userStorage;
     private final JdbcTemplate jdbcTemplate;
+    private final FilmMapper filmMapper;
 
     @Autowired
-    public FilmService(FilmStorage filmStorage, UserStorage userStorage, JdbcTemplate jdbcTemplate) {
+    public FilmService(FilmStorage filmStorage, UserStorage userStorage, JdbcTemplate jdbcTemplate, FilmMapper filmMapper) {
         this.filmStorage = filmStorage;
         this.userStorage = userStorage;
         this.jdbcTemplate = jdbcTemplate;
+        this.filmMapper = filmMapper;
     }
 
     public FilmDto add(FilmDto filmDto) {
         log.info("Добавление нового фильма: {}", filmDto.getName());
-        Film film = toEntity(filmDto);
-        return toDto(filmStorage.add(film));
+        Film film = filmMapper.toEntity(filmDto);
+        return filmMapper.toDto(filmStorage.add(film));
     }
 
     public FilmDto update(FilmDto filmDto) {
         log.info("Обновление фильма с id={}", filmDto.getId());
-        Film film = toEntity(filmDto);
-        return toDto(filmStorage.update(film));
+        Film film = filmMapper.toEntity(filmDto);
+        return filmMapper.toDto(filmStorage.update(film));
     }
 
     public Collection<FilmDto> getAll() {
         log.info("Получение списка всех фильмов");
         return filmStorage.getAll().stream()
-                .map(this::toDto)
+                .map(filmMapper::toDto)
                 .collect(Collectors.toList());
     }
 
     public FilmDto getById(long id) {
         log.info("Получение фильма по id={}", id);
-        return toDto(filmStorage.getById(id));
+        return filmMapper.toDto(filmStorage.getById(id));
     }
 
     public void addLike(long filmId, long userId) {
@@ -78,7 +81,7 @@ public class FilmService {
                 "GROUP BY f.film_id, m.name " +
                 "ORDER BY COUNT(l.user_id) DESC LIMIT ?";
         return jdbcTemplate.query(sql, (rs, rowNum) -> filmStorage.getById(rs.getLong("film_id")), count).stream()
-                .map(this::toDto)
+                .map(filmMapper::toDto)
                 .collect(Collectors.toList());
     }
 
@@ -110,31 +113,5 @@ public class FilmService {
                 .stream()
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException("Рейтинг MPA с id=" + id + " не найден."));
-    }
-
-    private Film toEntity(FilmDto dto) {
-        Film film = new Film();
-        film.setId(dto.getId());
-        film.setName(dto.getName());
-        film.setDescription(dto.getDescription());
-        film.setReleaseDate(dto.getReleaseDate());
-        film.setDuration(dto.getDuration());
-        film.setMpa(dto.getMpa());
-        if (dto.getGenres() != null) {
-            film.getGenres().addAll(dto.getGenres());
-        }
-        return film;
-    }
-
-    private FilmDto toDto(Film film) {
-        FilmDto dto = new FilmDto();
-        dto.setId(film.getId());
-        dto.setName(film.getName());
-        dto.setDescription(film.getDescription());
-        dto.setReleaseDate(film.getReleaseDate());
-        dto.setDuration(film.getDuration());
-        dto.setMpa(film.getMpa());
-        dto.setGenres(new java.util.LinkedHashSet<>(film.getGenres()));
-        return dto;
     }
 }

@@ -14,6 +14,9 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserDto {
+
+    public static final String NO_SPACES_REGEXP = "^\\S+$";
+
     private Long id;
 
     @NotBlank(message = "Электронная почта не может быть пустой")
@@ -21,7 +24,7 @@ public class UserDto {
     private String email;
 
     @NotBlank(message = "Логин не может быть пустым")
-    @Pattern(regexp = "^\\S+$", message = "Логин не может содержать пробелы")
+    @Pattern(regexp = NO_SPACES_REGEXP, message = "Логин не может содержать пробелы")
     private String login;
 
     private String name;

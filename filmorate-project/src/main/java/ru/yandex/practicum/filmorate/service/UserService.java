@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import ru.yandex.practicum.filmorate.dto.UserDto;
+import ru.yandex.practicum.filmorate.mapper.UserMapper;
 import ru.yandex.practicum.filmorate.model.User;
 import ru.yandex.practicum.filmorate.storage.user.UserStorage;
 
@@ -17,11 +18,13 @@ public class UserService {
     private static final Logger log = LoggerFactory.getLogger(UserService.class);
     private final UserStorage userStorage;
     private final JdbcTemplate jdbcTemplate;
+    private final UserMapper userMapper;
 
     @Autowired
-    public UserService(UserStorage userStorage, JdbcTemplate jdbcTemplate) {
+    public UserService(UserStorage userStorage, JdbcTemplate jdbcTemplate, UserMapper userMapper) {
         this.userStorage = userStorage;
         this.jdbcTemplate = jdbcTemplate;
+        this.userMapper = userMapper;
     }
 
     public UserDto add(UserDto userDto) {
@@ -29,8 +32,8 @@ public class UserService {
             userDto.setName(userDto.getLogin());
         }
         log.info("Добавление нового пользователя: {}", userDto.getLogin());
-        User user = toEntity(userDto);
-        return toDto(userStorage.add(user));
+        User user = userMapper.toEntity(userDto);
+        return userMapper.toDto(userStorage.add(user));
     }
 
     public UserDto update(UserDto userDto) {
@@ -38,20 +41,20 @@ public class UserService {
             userDto.setName(userDto.getLogin());
         }
         log.info("Обновление пользователя с id={}", userDto.getId());
-        User user = toEntity(userDto);
-        return toDto(userStorage.update(user));
+        User user = userMapper.toEntity(userDto);
+        return userMapper.toDto(userStorage.update(user));
     }
 
     public Collection<UserDto> getAll() {
         log.info("Получение списка всех пользователей");
         return userStorage.getAll().stream()
-                .map(this::toDto)
+                .map(userMapper::toDto)
                 .collect(Collectors.toList());
     }
 
     public UserDto getById(long id) {
         log.info("Получение пользователя по id={}", id);
-        return toDto(userStorage.getById(id));
+        return userMapper.toDto(userStorage.getById(id));
     }
 
     public void addFriend(long userId, long friendId) {
@@ -77,7 +80,7 @@ public class UserService {
         Collection<Long> friendIds = jdbcTemplate.query(sql, (rs, rowNum) -> rs.getLong("friend_id"), userId);
         return friendIds.stream()
                 .map(userStorage::getById)
-                .map(this::toDto)
+                .map(userMapper::toDto)
                 .collect(Collectors.toList());
     }
 
@@ -89,27 +92,7 @@ public class UserService {
         Collection<Long> commonIds = jdbcTemplate.query(sql, (rs, rowNum) -> rs.getLong("friend_id"), userId, otherId);
         return commonIds.stream()
                 .map(userStorage::getById)
-                .map(this::toDto)
+                .map(userMapper::toDto)
                 .collect(Collectors.toList());
-    }
-
-    private User toEntity(UserDto dto) {
-        User user = new User();
-        user.setId(dto.getId());
-        user.setEmail(dto.getEmail());
-        user.setLogin(dto.getLogin());
-        user.setName(dto.getName());
-        user.setBirthday(dto.getBirthday());
-        return user;
-    }
-
-    private UserDto toDto(User user) {
-        UserDto dto = new UserDto();
-        dto.setId(user.getId());
-        dto.setEmail(user.getEmail());
-        dto.setLogin(user.getLogin());
-        dto.setName(user.getName());
-        dto.setBirthday(user.getBirthday());
-        return dto;
     }
 }

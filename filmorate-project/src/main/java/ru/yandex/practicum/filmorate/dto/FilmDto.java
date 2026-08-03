@@ -16,12 +16,15 @@ import java.util.LinkedHashSet;
 @NoArgsConstructor
 @AllArgsConstructor
 public class FilmDto {
+
+    public static final int MAX_DESCRIPTION_LENGTH = 200;
+
     private Long id;
 
     @NotBlank(message = "Название фильма не может быть пустым")
     private String name;
 
-    @Size(max = 200, message = "Максимальная длина описания — 200 символов")
+    @Size(max = MAX_DESCRIPTION_LENGTH, message = "Максимальная длина описания - 200 символов")
     private String description;
 
     private LocalDate releaseDate;
